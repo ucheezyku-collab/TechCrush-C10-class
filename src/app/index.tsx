@@ -1,98 +1,88 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+
+
+import { myStyles } from '@/styles/main';
+import { Image, ScrollView, Text, View, Alert, TextInput, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Card } from "@/components/Card";
+import { MyButton } from '@/components/MyButton';
+import { MyInput } from '@/components/MyInput';
+import {useRouter} from 'expo-router'
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
 
 export default function HomeScreen() {
+
+
+  const router = useRouter();
+
+  const handleCard =()=>{
+    Alert.alert('card pressed')
+  };
+ 
+  
+
+  const handleLogin = () => {
+    router.push('/login');
+  };
+
+  const handleLogOut =()=> {
+    Alert.alert('Do you confirm logout')
+  };
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+  <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}> 
+    <SafeAreaView>
+      <ScrollView>
+        <Card>
+          <Text style={myStyles.text}>WELCOME TO TECHCRUSH-COHRORT10</Text>
+        </Card>
+        <Card onPress={handleCard}>
+          <Text style={myStyles.text}>Welcome</Text>
+        </Card>
+        <MyButton title='Login' onPress={handleLogin}/>
+        <MyButton title='Logout'/>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ScrollView
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{
+            alignItems: "center",
+            gap: 30,
+            paddingHorizontal: 5,
+          }}>
+          <Image
+            source={require("@/assets/images/techc.jpg")}
+            style={myStyles.imag}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
+          <Image
+            source={require("@/assets/images/images.jpg")}
+            style={myStyles.imag}
           />
-        </ThemedView>
+          <Image
+            source={require("@/assets/images/images2.jpg")}
+            style={myStyles.imag}
+          />
+          <Image
+            source={{ uri: "https://hips.hearstapps.com/hmg-prod/images/delish-202104-birriatacos-058-1665345202.jpg?crop=0.9979591836734694xw:1xh;center,top" }}
+            style={myStyles.imag}
+          />
+          </ScrollView>
+          </View>
+          <View>
+            <MyInput title='First Name' placeholder='Enter Name' />
+          </View>
+          <View>
+            <MyInput title='Last Name' placeholder='Enter Last Name'/>
+          </View>
+          <View>
+            <MyInput title='Password' placeholder='Enter Pin'/>
+          </View>
+      </ScrollView>
+    </SafeAreaView>
+  </KeyboardAvoidingView>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
