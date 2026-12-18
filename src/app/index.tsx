@@ -38,11 +38,8 @@ export default function HomeScreen() {
         <Card>
           <Text style={myStyles.text}>WELCOME TO TECHCRUSH-COHRORT10</Text>
         </Card>
-        <Card onPress={handleCard}>
-          <Text style={myStyles.text}>Welcome</Text>
-        </Card>
         <MyButton title='Login' onPress={handleLogin}/>
-        <MyButton title='Logout'/>
+        
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <ScrollView
           horizontal={true}
@@ -77,7 +74,8 @@ export default function HomeScreen() {
             <MyInput title='Last Name' placeholder='Enter Last Name'/>
           </View>
           <View>
-            <MyInput title='Password' placeholder='Enter Pin'/>
+            <MyInput title='Email' placeholder='Enter Pin'/>
+            <MyButton title='Logout'/>
           </View>
       </ScrollView>
     </SafeAreaView>

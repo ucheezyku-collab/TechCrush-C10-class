@@ -3,7 +3,7 @@ import { Tabs } from "expo-router";
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{title:'Techcrush'}}>
+    <Tabs screenOptions={{title:'Techcrush', tabBarStyle:{borderRadius:50,  backgroundColor:'yellow', position:'absolute'}}}>
       <Tabs.Screen
         options={{
           headerShown: false,
@@ -12,7 +12,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "home" : "home-outline"}
               size={size}
-              color={color}
+              color={'#191ce7ed'}
             />
           ),
         }}
@@ -26,7 +26,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "person" : "person-outline"}
               size={size}
-              color={color}
+              color={'#e71919ed'}
             />
           ),
         }}
@@ -40,7 +40,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? "settings" : "settings-outline"}
               size={size}
-              color={color}
+              color={'#1fe50dda'}
             />
           ),
         }}
